@@ -19,7 +19,6 @@ function isMobile() {
 }
 
 window.addEventListener('scroll', function () {
-  // На мобилке шапку не прячем — она маленькая и только мешает при скрытии
   if (isMobile()) {
     if (header.classList.contains('hidden')) {
       header.classList.remove('hidden');
@@ -44,7 +43,6 @@ window.addEventListener('scroll', function () {
   }
 });
 
-// Если пользователь меняет ориентацию/размер — сбрасываем скрытие на мобилке
 window.addEventListener('resize', function () {
   if (isMobile()) {
     header.classList.remove('hidden');

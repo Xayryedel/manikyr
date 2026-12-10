@@ -24,14 +24,14 @@ body {
   line-height: 1.6;
   padding-bottom: 90px;
   overflow-x: hidden;
-  background-color: #e0e0e0;
+  background-color: #ece9e4;
   background-image: url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1920&q=80');
   background-position: center;
   background-size: cover;
   background-repeat: no-repeat;
+  background-attachment: fixed;
 }
 
-/* Лёгкий белый оверлей поверх фона. НЕ fixed — чтобы не мигало на мобилке */
 body::before {
   content: '';
   position: fixed;
@@ -48,7 +48,6 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 .section { padding: 60px 0; }
 
-/* Стекло: база + fallback */
 .glass {
   background: var(--glass-bg);
   border: 1px solid var(--glass-border);
@@ -117,7 +116,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   align-self: flex-start;
 }
 
-/* ---------- HEADER ---------- */
+/* HEADER */
 .header {
   position: fixed;
   top: 16px;
@@ -162,11 +161,11 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .header-right { display: flex; gap: 16px; align-items: center; }
 .header-phone { font-weight: 600; font-size: 15px; }
 
-/* ---------- HERO ---------- */
+/* HERO */
 .hero {
   position: relative;
   min-height: 90vh;
-  min-height: 90svh; /* small viewport — не прыгает при скрытии адресной строки */
+  min-height: 90svh;
   display: flex;
   align-items: center;
   padding-top: 140px;
@@ -194,7 +193,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
 
-/* ---------- ABOUT ---------- */
+/* ABOUT */
 .about-dark {
   padding: 48px;
   display: grid;
@@ -203,29 +202,21 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   align-items: center;
   border-radius: 4px;
 }
-
 .about-dark img { height: 100%; min-height: 300px; border-radius: 2px; }
-
 .about-text h2 {
   font-family: var(--font-title);
   font-size: 32px;
   margin-bottom: 20px;
   font-weight: 400;
 }
+.about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 15px; }
 
-.about-text p {
-  color: var(--text-muted);
-  margin-bottom: 16px;
-  font-size: 15px;
-}
-
-/* ---------- SERVICES ---------- */
+/* SERVICES */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
 }
-
 .service-card {
   padding: 32px;
   display: flex;
@@ -234,45 +225,29 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   transition: transform 0.3s ease;
 }
 .service-card:hover { transform: translateY(-4px); }
-
 .service-card h3 {
   font-family: var(--font-title);
   font-size: 22px;
   margin-bottom: 8px;
   font-weight: 400;
 }
+.service-card .price { font-size: 18px; font-weight: 600; color: var(--text-main); margin-bottom: 16px; }
+.service-card p { color: var(--text-muted); font-size: 14px; margin-bottom: 24px; flex-grow: 1; }
 
-.service-card .price {
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text-main);
-  margin-bottom: 16px;
-}
-
-.service-card p {
-  color: var(--text-muted);
-  font-size: 14px;
-  margin-bottom: 24px;
-  flex-grow: 1;
-}
-
-/* ---------- GALLERY ---------- */
+/* GALLERY */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 16px;
 }
-
 .gallery-item {
   position: relative;
   overflow: hidden;
   aspect-ratio: 3 / 4;
   border-radius: 4px;
 }
-
 .gallery-item img { width: 100%; height: 100%; transition: transform 0.4s ease; }
 .gallery-item:hover img { transform: scale(1.05); }
-
 .gallery-caption {
   position: absolute;
   bottom: 0; left: 0; right: 0;
@@ -284,19 +259,13 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   font-weight: 500;
 }
 
-/* ---------- TEAM ---------- */
+/* TEAM */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
-
-.team-card {
-  padding: 16px;
-  text-align: left;
-  border-radius: 4px;
-}
-
+.team-card { padding: 16px; text-align: left; border-radius: 4px; }
 .team-card img {
   width: 100%;
   aspect-ratio: 3 / 4;
@@ -304,11 +273,10 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   object-fit: cover;
   border-radius: 2px;
 }
-
 .team-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
 .team-card p { font-size: 13px; color: var(--text-muted); }
 
-/* ---------- BOOKING ---------- */
+/* BOOKING */
 .booking-section {
   padding: 48px;
   margin: 60px auto;
@@ -318,10 +286,8 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   gap: 48px;
   border-radius: 4px;
 }
-
 .booking-form { display: flex; flex-direction: column; gap: 16px; }
 .booking-form .section-title { margin-bottom: 16px; }
-
 .booking-form input,
 .booking-form select,
 .booking-form textarea {
@@ -332,10 +298,9 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   border-radius: 2px;
   color: var(--text-main);
   font-family: var(--font-body);
-  font-size: 16px; /* 16px — чтобы iOS не зумил */
+  font-size: 16px;
   transition: border-color 0.2s, background 0.2s;
 }
-
 .booking-form input:focus,
 .booking-form select:focus,
 .booking-form textarea:focus {
@@ -343,9 +308,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   border-color: var(--text-main);
   background: rgba(255, 255, 255, 0.9);
 }
-
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-
 .booking-form label {
   display: flex;
   align-items: flex-start;
@@ -354,23 +317,16 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   color: var(--text-muted);
   margin-top: 4px;
 }
-
 .booking-form label a { color: var(--text-main); text-decoration: underline; }
-
 .booking-form input[type="checkbox"] {
   width: auto;
   flex-shrink: 0;
   margin-top: 3px;
   accent-color: var(--text-main);
 }
+.booking-image img { height: 100%; object-fit: cover; border-radius: 2px; }
 
-.booking-image img {
-  height: 100%;
-  object-fit: cover;
-  border-radius: 2px;
-}
-
-/* ---------- FOOTER ---------- */
+/* FOOTER */
 footer {
   padding: 32px;
   margin: 0 auto 40px;
@@ -380,17 +336,28 @@ footer {
   font-size: 14px;
   border-radius: 4px;
 }
-
 footer a { color: var(--text-main); }
 footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
 .footer-legal { font-size: 12px; color: #666; }
 
 .fixed-cta { display: none; }
 
-/* ---------- TABLET ---------- */
+/* TABLET */
 @media (max-width: 992px) {
   html { scroll-padding-top: calc(var(--header-h) + 8px); }
-  body { background-attachment: scroll; }
+
+  body {
+    /* ПЛАНШЕТ: другой вертикальный фон, без fixed */
+    background-image: url('https://images.unsplash.com/photo-1610992015732-2449b76344bc?auto=format&fit=crop&w=800&q=80');
+    background-attachment: scroll;
+    background-position: center top;
+    background-size: cover;
+  }
+  body::before {
+    background: rgba(255, 255, 255, 0.55);
+    position: absolute;
+  }
+
   .header { top: 12px; width: calc(100% - 32px); }
   .hero { min-height: auto; padding: 120px 0 40px; }
   .hero-content { padding: 32px; }
@@ -404,18 +371,29 @@ footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column
   footer { margin: 0 24px 40px; }
 }
 
-/* ---------- MOBILE ---------- */
+/* MOBILE */
 @media (max-width: 600px) {
   :root { --header-h: 56px; }
 
   body {
     padding-bottom: calc(84px + env(safe-area-inset-bottom));
-    background-attachment: scroll;
     background-color: #ece9e4;
+    /* МОБИЛКА: никакой фотографии — только градиент, ничего не грузится */
+    background-image: none;
+    background-attachment: scroll;
   }
 
-  /* на мобилке оверлей не fixed — иначе мигает при скролле */
-  body::before { position: absolute; }
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 10%, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0) 45%),
+      radial-gradient(circle at 80% 90%, rgba(230,220,210,0.9) 0%, rgba(230,220,210,0) 50%),
+      linear-gradient(160deg, #f5f1ec 0%, #ece6df 100%);
+    z-index: -1;
+    pointer-events: none;
+  }
 
   .container { padding: 0 16px; }
 
@@ -427,7 +405,6 @@ footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column
     border-radius: 8px;
     transition: transform 0.3s ease, opacity 0.3s ease;
   }
-  /* на телефоне шапку не прячем */
   .header.hidden { transform: translate(-50%, 0); opacity: 1; }
   .header-inner { padding: 0 12px; }
   .header-right { display: none; }
@@ -493,7 +470,7 @@ footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column
   .fixed-cta .btn { width: 100%; }
 }
 
-/* ---------- VERY SMALL ---------- */
+/* VERY SMALL */
 @media (max-width: 360px) {
   .hero h1 { font-size: 26px; }
   .section-title { font-size: 22px; }
