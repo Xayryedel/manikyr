@@ -1,14 +1,13 @@
 :root {
-  --bg-dark: #1a1a1a;
-  --bg-card: #262626;
-  --bg-card-hover: #333333;
-  --text-main: #f5f5f5;
-  --text-muted: #a3a3a3;
-  --accent: #e85d4a;
-  --accent-hover: #d14a38;
-  --border: #3a3a3a;
-  --font-title: 'Playfair Display', serif;
-  --font-body: 'Montserrat', sans-serif;
+  --bg-main: #f2efeb; /* Теплый белый, ушли от чисто белого и черного */
+  --bg-card: #ffffff;
+  --text-main: #1a1a1a;
+  --text-muted: #666666;
+  --accent: #722f37; /* Винный/Бордовый вместо кислотного красного и неона */
+  --accent-hover: #521c22;
+  --border: #dcd6ce;
+  --font-title: 'Prata', serif; /* Более элегантный серифный шрифт */
+  --font-body: 'Manrope', sans-serif; /* Геометрический гротеск, не Inter/Geist */
 }
 
 html {
@@ -22,52 +21,63 @@ body {
   font-family: var(--font-body);
   font-size: 16px;
   color: var(--text-main);
-  background-color: var(--bg-dark);
+  background-color: var(--bg-main);
   line-height: 1.6;
   padding-bottom: 80px;
   overflow-x: hidden;
 }
 
 img { max-width: 100%; display: block; object-fit: cover; }
-a { text-decoration: none; color: inherit; }
+a { text-decoration: none; color: inherit; transition: color 0.2s ease; }
 button { cursor: pointer; font-family: inherit; border: none; background: none; }
 
-.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-.section { padding: 100px 0; }
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+.section { padding: 80px 0; }
 
 .section-title {
   font-family: var(--font-title);
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 600;
-  margin-bottom: 40px;
+  font-size: clamp(32px, 4vw, 42px);
+  font-weight: 400;
+  margin-bottom: 32px;
   color: var(--text-main);
-  letter-spacing: 0.5px;
 }
-.section-title span { color: var(--accent); }
 
+/* Кнопки прямые, без капсул */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 16px 36px;
+  padding: 14px 28px;
   background-color: var(--accent);
   color: #fff;
   font-size: 14px;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  transition: background-color 0.3s ease, transform 0.2s;
-  border-radius: 50px;
+  font-weight: 500;
+  transition: background-color 0.2s ease;
+  border-radius: 2px; /* Минимальное скругление */
 }
-.btn:hover { background-color: var(--accent-hover); transform: translateY(-2px); }
+
+.btn:hover { background-color: var(--accent-hover); }
 
 .btn-outline {
   background: transparent;
   border: 1px solid var(--text-main);
   color: var(--text-main);
+  border-radius: 2px;
 }
-.btn-outline:hover { background: var(--text-main); color: var(--bg-dark); }
+.btn-outline:hover { background: var(--text-main); color: var(--bg-main); }
 
+.btn-card {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  font-weight: 600;
+  border-bottom: 1px solid var(--accent);
+  padding-bottom: 2px;
+  align-self: flex-start;
+}
+
+/* Шапка без стекла и теней */
 .header {
   position: absolute;
   top: 0; left: 0; right: 0;
@@ -76,73 +86,77 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  border-bottom: 1px solid rgba(0,0,0,0.1);
+  color: #fff; /* На фоне фото */
 }
 .logo {
   font-family: var(--font-title);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  font-size: 22px;
+  letter-spacing: 1px;
   text-transform: uppercase;
 }
 .nav-links {
   display: flex;
-  gap: 32px;
+  gap: 24px;
   font-size: 14px;
   font-weight: 500;
 }
-.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover { opacity: 0.7; }
 .header-right { display: flex; gap: 16px; align-items: center; }
-.header-phone { font-weight: 600; font-size: 16px; }
+.header-phone { font-weight: 500; font-size: 15px; }
 
+/* Герой без ядовитых градиентов, просто затемнение фотографии */
 .hero {
   position: relative;
-  min-height: 90vh;
+  min-height: 85vh;
   display: flex;
   align-items: center;
-  background: linear-gradient(90deg, rgba(26,26,26,0.95) 40%, rgba(26,26,26,0.4) 100%),
+  background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
               url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
   padding-top: 100px;
+  color: #fff;
 }
-.hero-content { max-width: 600px; }
+.hero-content { max-width: 550px; }
 .hero h1 {
   font-family: var(--font-title);
-  font-size: clamp(40px, 6vw, 72px);
-  line-height: 1.1;
-  font-weight: 600;
+  font-size: clamp(36px, 5vw, 56px);
+  line-height: 1.2;
   margin-bottom: 24px;
 }
 .hero p {
-  font-size: 18px;
-  color: var(--text-muted);
-  margin-bottom: 40px;
+  font-size: 17px;
+  margin-bottom: 32px;
   max-width: 450px;
 }
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
+.hero .btn-outline { color: #fff; border-color: #fff; }
+.hero .btn-outline:hover { background: #fff; color: var(--text-main); }
 
+/* Блок о студии без карточки, просто сетка на фоне */
 .about-dark {
   background: var(--bg-card);
-  border-radius: 40px;
-  padding: 60px;
+  padding: 48px;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 60px;
+  gap: 48px;
   align-items: center;
   margin: 0 24px;
+  border: 1px solid var(--border);
 }
-.about-dark img { border-radius: 20px; height: 100%; min-height: 400px; }
+.about-dark img { height: 100%; min-height: 300px; }
 .about-text h2 {
   font-family: var(--font-title);
-  font-size: 36px;
-  margin-bottom: 24px;
-  color: var(--accent);
+  font-size: 32px;
+  margin-bottom: 20px;
+  font-weight: 400;
 }
 .about-text p {
   color: var(--text-muted);
   margin-bottom: 16px;
-  font-size: 16px;
+  font-size: 15px;
 }
 
+/* Карточки услуг с минималистичной рамкой вместо заливки */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -150,96 +164,98 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 }
 .service-card {
   background: var(--bg-card);
-  border-radius: 24px;
-  padding: 40px 32px;
+  padding: 32px;
   display: flex;
   flex-direction: column;
-  transition: background 0.3s;
+  border: 1px solid var(--border);
+  transition: border-color 0.2s;
 }
-.service-card:hover { background: var(--bg-card-hover); }
+.service-card:hover { border-color: var(--text-main); }
 .service-card h3 {
   font-family: var(--font-title);
-  font-size: 24px;
-  margin-bottom: 12px;
+  font-size: 22px;
+  margin-bottom: 8px;
+  font-weight: 400;
 }
 .service-card .price {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--accent);
-  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 16px;
 }
 .service-card p {
   color: var(--text-muted);
   font-size: 14px;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
   flex-grow: 1;
 }
 
+/* Галерея (сетка точек/бенто убрана, обычные строгие прямоугольники) */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
+  gap: 12px;
 }
 .gallery-item {
   position: relative;
-  border-radius: 20px;
   overflow: hidden;
   aspect-ratio: 3/4;
-  cursor: pointer;
 }
-.gallery-item img { width: 100%; height: 100%; transition: transform 0.5s; }
-.gallery-item:hover img { transform: scale(1.05); }
+.gallery-item img { width: 100%; height: 100%; transition: transform 0.4s ease; }
+.gallery-item:hover img { transform: scale(1.03); }
 .gallery-caption {
   position: absolute;
   bottom: 0; left: 0; right: 0;
-  padding: 20px;
-  background: linear-gradient(transparent, rgba(0,0,0,0.8));
-  font-size: 14px;
-  font-weight: 500;
+  padding: 16px;
+  background: rgba(0,0,0,0.6);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
 }
 
+/* Мастера (без круглых аватарок) */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 24px;
 }
-.team-card {
-  text-align: center;
-}
+.team-card { text-align: left; }
 .team-card img {
   width: 100%;
-  aspect-ratio: 1/1;
-  border-radius: 50%;
-  margin-bottom: 16px;
+  aspect-ratio: 3/4;
+  margin-bottom: 12px;
   object-fit: cover;
-  border: 2px solid var(--border);
+  filter: grayscale(20%);
 }
-.team-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+.team-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
 .team-card p { font-size: 13px; color: var(--text-muted); }
 
+/* Форма записи */
 .booking-section {
   background: var(--bg-card);
-  border-radius: 40px;
-  padding: 60px;
+  padding: 48px;
   margin: 0 24px;
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 60px;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  border: 1px solid var(--border);
 }
 .booking-form { display: flex; flex-direction: column; gap: 16px; }
+.booking-form .section-title { margin-bottom: 16px; }
 .booking-form input, .booking-form select, .booking-form textarea {
   width: 100%;
-  padding: 16px;
-  background: var(--bg-dark);
+  padding: 14px 16px;
+  background: var(--bg-main);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 0; /* Убрали скругления */
   color: var(--text-main);
   font-family: var(--font-body);
   font-size: 15px;
+  transition: border-color 0.2s;
 }
 .booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--text-main);
 }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .booking-form label {
@@ -248,39 +264,39 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   gap: 10px;
   font-size: 12px;
   color: var(--text-muted);
-  margin-top: 8px;
+  margin-top: 4px;
 }
-.booking-form label a { color: var(--accent); text-decoration: underline; }
+.booking-form label a { color: var(--text-main); text-decoration: underline; }
 .booking-form input[type="checkbox"] {
   width: auto;
-  margin-top: 4px;
+  margin-top: 3px;
   accent-color: var(--accent);
 }
 .booking-image img {
-  border-radius: 20px;
   height: 100%;
   object-fit: cover;
 }
 
 footer {
-  padding: 60px 0;
+  padding: 48px 0;
   border-top: 1px solid var(--border);
-  margin-top: 60px;
-  text-align: center;
+  margin-top: 48px;
+  text-align: left;
   color: var(--text-muted);
   font-size: 14px;
 }
 footer a { color: var(--text-main); }
-footer .footer-info { margin-bottom: 16px; }
+footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column; gap: 8px; }
+.footer-legal { font-size: 12px; color: #999; }
 
 .fixed-cta { display: none; }
 
 @media (max-width: 992px) {
-  .about-dark { grid-template-columns: 1fr; padding: 40px; gap: 40px; }
+  .about-dark { grid-template-columns: 1fr; padding: 32px; gap: 32px; }
   .services-grid { grid-template-columns: 1fr 1fr; }
   .gallery-grid { grid-template-columns: 1fr 1fr; }
-  .team-grid { grid-template-columns: 1fr 1fr; }
-  .booking-section { grid-template-columns: 1fr; padding: 40px; }
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .booking-section { grid-template-columns: 1fr; padding: 32px; }
   .booking-image { display: none; }
   .nav-links { display: none; }
 }
@@ -291,9 +307,8 @@ footer .footer-info { margin-bottom: 16px; }
     display: block;
     position: fixed;
     bottom: 0; left: 0; right: 0;
-    background: rgba(26,26,26,0.95);
-    backdrop-filter: blur(10px);
-    padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
+    background: var(--bg-card);
+    padding: 16px 24px calc(16px + env(safe-area-inset-bottom));
     border-top: 1px solid var(--border);
     z-index: 100;
   }
