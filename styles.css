@@ -11,7 +11,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 90px;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -107,17 +107,29 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   align-self: flex-start;
 }
 
+/* --- НОВАЯ ШАПКА --- */
 .header {
-  position: absolute;
-  top: 24px; left: 0; right: 0;
-  z-index: 10;
-  padding: 16px 32px;
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 48px);
+  max-width: 1100px;
+  z-index: 1000;
+  border-radius: 6px;
+  padding: 12px 0;
+  transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1), opacity 0.4s ease, top 0.4s ease;
+}
+
+.header.hidden {
+  transform: translate(-50%, -150%);
+  opacity: 0;
+}
+
+.header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-radius: 4px;
-  max-width: 1100px;
-  margin: 0 auto;
 }
 
 .logo {
@@ -144,7 +156,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   min-height: 90vh;
   display: flex;
   align-items: center;
-  padding-top: 100px;
+  padding-top: 140px;
 }
 
 .hero-content {
@@ -353,8 +365,8 @@ footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column
 .fixed-cta { display: none; }
 
 @media (max-width: 992px) {
-  .header { position: relative; top: 0; margin: 16px auto; width: calc(100% - 48px); }
-  .hero { min-height: auto; padding: 40px 0; }
+  .header { top: 12px; width: calc(100% - 32px); }
+  .hero { min-height: auto; padding: 140px 0 40px; }
   .hero-content { padding: 32px; }
   .about-dark { grid-template-columns: 1fr; padding: 32px; gap: 32px; }
   .services-grid { grid-template-columns: 1fr 1fr; }
@@ -376,10 +388,11 @@ footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column
     z-index: 100;
   }
   .fixed-cta .btn { width: 100%; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+  .header { padding: 10px 0; }
   .header-right { display: none; }
-  .header { padding: 12px 16px; width: calc(100% - 32px); }
   .services-grid { grid-template-columns: 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .hero-content { padding: 24px; }
   .section { padding: 40px 0; }
+  .logo { font-size: 18px; }
 }
