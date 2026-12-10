@@ -7,11 +7,12 @@
   --glass-blur: blur(12px);
   --font-title: 'Prata', serif;
   --font-body: 'Manrope', sans-serif;
+  --header-h: 72px;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 90px;
+  scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -23,15 +24,18 @@ body {
   line-height: 1.6;
   padding-bottom: 90px;
   overflow-x: hidden;
-  background: url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
-  background-attachment: fixed;
   background-color: #e0e0e0;
+  background-image: url('https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=1920&q=80');
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
 }
 
+/* Лёгкий белый оверлей поверх фона. НЕ fixed — чтобы не мигало на мобилке */
 body::before {
   content: '';
   position: fixed;
-  top: 0; left: 0; right: 0; bottom: 0;
+  inset: 0;
   background: rgba(255, 255, 255, 0.4);
   z-index: -1;
   pointer-events: none;
@@ -44,12 +48,18 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 24px; }
 .section { padding: 60px 0; }
 
+/* Стекло: база + fallback */
 .glass {
   background: var(--glass-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-shadow);
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+  }
 }
 
 .section-title {
@@ -79,7 +89,6 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   border-radius: 2px;
   border: 1px solid var(--text-main);
 }
-
 .btn:hover { background-color: #333; }
 
 .btn-outline {
@@ -93,6 +102,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   border-radius: 2px;
   font-size: 14px;
   font-weight: 500;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 .btn-outline:hover { background: var(--text-main); color: #fff; }
 
@@ -107,6 +117,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   align-self: flex-start;
 }
 
+/* ---------- HEADER ---------- */
 .header {
   position: fixed;
   top: 16px;
@@ -151,9 +162,11 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .header-right { display: flex; gap: 16px; align-items: center; }
 .header-phone { font-weight: 600; font-size: 15px; }
 
+/* ---------- HERO ---------- */
 .hero {
   position: relative;
   min-height: 90vh;
+  min-height: 90svh; /* small viewport — не прыгает при скрытии адресной строки */
   display: flex;
   align-items: center;
   padding-top: 140px;
@@ -181,6 +194,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .hero-cta { display: flex; gap: 16px; flex-wrap: wrap; }
 
+/* ---------- ABOUT ---------- */
 .about-dark {
   padding: 48px;
   display: grid;
@@ -205,6 +219,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   font-size: 15px;
 }
 
+/* ---------- SERVICES ---------- */
 .services-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -218,7 +233,6 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   border-radius: 4px;
   transition: transform 0.3s ease;
 }
-
 .service-card:hover { transform: translateY(-4px); }
 
 .service-card h3 {
@@ -242,6 +256,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   flex-grow: 1;
 }
 
+/* ---------- GALLERY ---------- */
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -251,7 +266,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .gallery-item {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
   border-radius: 4px;
 }
 
@@ -269,6 +284,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   font-weight: 500;
 }
 
+/* ---------- TEAM ---------- */
 .team-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -283,7 +299,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .team-card img {
   width: 100%;
-  aspect-ratio: 3/4;
+  aspect-ratio: 3 / 4;
   margin-bottom: 16px;
   object-fit: cover;
   border-radius: 2px;
@@ -292,6 +308,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .team-card h3 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
 .team-card p { font-size: 13px; color: var(--text-muted); }
 
+/* ---------- BOOKING ---------- */
 .booking-section {
   padding: 48px;
   margin: 60px auto;
@@ -305,7 +322,9 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 .booking-form { display: flex; flex-direction: column; gap: 16px; }
 .booking-form .section-title { margin-bottom: 16px; }
 
-.booking-form input, .booking-form select, .booking-form textarea {
+.booking-form input,
+.booking-form select,
+.booking-form textarea {
   width: 100%;
   padding: 14px 16px;
   background: rgba(255, 255, 255, 0.6);
@@ -313,11 +332,13 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   border-radius: 2px;
   color: var(--text-main);
   font-family: var(--font-body);
-  font-size: 15px;
-  transition: border-color 0.2s;
+  font-size: 16px; /* 16px — чтобы iOS не зумил */
+  transition: border-color 0.2s, background 0.2s;
 }
 
-.booking-form input:focus, .booking-form select:focus, .booking-form textarea:focus {
+.booking-form input:focus,
+.booking-form select:focus,
+.booking-form textarea:focus {
   outline: none;
   border-color: var(--text-main);
   background: rgba(255, 255, 255, 0.9);
@@ -338,6 +359,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
 
 .booking-form input[type="checkbox"] {
   width: auto;
+  flex-shrink: 0;
   margin-top: 3px;
   accent-color: var(--text-main);
 }
@@ -348,6 +370,7 @@ button { cursor: pointer; font-family: inherit; border: none; background: none; 
   border-radius: 2px;
 }
 
+/* ---------- FOOTER ---------- */
 footer {
   padding: 32px;
   margin: 0 auto 40px;
@@ -364,7 +387,10 @@ footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column
 
 .fixed-cta { display: none; }
 
+/* ---------- TABLET ---------- */
 @media (max-width: 992px) {
+  html { scroll-padding-top: calc(var(--header-h) + 8px); }
+  body { background-attachment: scroll; }
   .header { top: 12px; width: calc(100% - 32px); }
   .hero { min-height: auto; padding: 120px 0 40px; }
   .hero-content { padding: 32px; }
@@ -378,44 +404,100 @@ footer .footer-info { margin-bottom: 24px; display: flex; flex-direction: column
   footer { margin: 0 24px 40px; }
 }
 
+/* ---------- MOBILE ---------- */
 @media (max-width: 600px) {
-  body { padding-bottom: 100px; background-attachment: scroll; }
+  :root { --header-h: 56px; }
+
+  body {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    background-attachment: scroll;
+    background-color: #ece9e4;
+  }
+
+  /* на мобилке оверлей не fixed — иначе мигает при скролле */
+  body::before { position: absolute; }
+
+  .container { padding: 0 16px; }
+
+  /* HEADER */
+  .header {
+    top: 8px;
+    width: calc(100% - 24px);
+    padding: 8px 0;
+    border-radius: 8px;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+  /* на телефоне шапку не прячем */
+  .header.hidden { transform: translate(-50%, 0); opacity: 1; }
+  .header-inner { padding: 0 12px; }
+  .header-right { display: none; }
+  .logo { font-size: 16px; letter-spacing: 0.5px; }
+
+  /* HERO */
+  .hero { min-height: auto; padding: 96px 0 32px; }
+  .hero-content { padding: 24px 20px; border-radius: 8px; }
+  .hero h1 { font-size: 32px; line-height: 1.15; margin-bottom: 16px; }
+  .hero p { font-size: 15px; margin-bottom: 24px; }
+  .hero-cta { flex-direction: column; gap: 10px; }
+  .hero-cta .btn,
+  .hero-cta .btn-outline { width: 100%; }
+
+  /* SECTIONS */
+  .section { padding: 36px 0; }
+  .section-title { font-size: 26px; margin-bottom: 16px; }
+  .glass-title { padding: 8px 14px; border-radius: 6px; }
+
+  /* ABOUT */
+  .about-dark { padding: 20px; gap: 20px; border-radius: 8px; }
+  .about-dark img { min-height: 200px; border-radius: 6px; }
+  .about-text h2 { font-size: 24px; }
+
+  /* SERVICES */
+  .services-grid { grid-template-columns: 1fr; gap: 12px; }
+  .service-card { padding: 22px 20px; border-radius: 8px; }
+  .service-card h3 { font-size: 20px; }
+
+  /* GALLERY */
+  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .gallery-item { border-radius: 8px; }
+  .gallery-caption { padding: 10px 8px; font-size: 12px; }
+
+  /* TEAM */
+  .team-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .team-card { padding: 10px; border-radius: 8px; }
+  .team-card h3 { font-size: 14px; }
+  .team-card p { font-size: 12px; }
+
+  /* BOOKING */
+  .booking-section { padding: 20px; margin: 28px 12px; gap: 20px; border-radius: 8px; }
+  .booking-form .section-title { font-size: 22px; }
+  .booking-form input,
+  .booking-form select,
+  .booking-form textarea { font-size: 16px; padding: 12px 14px; }
+  .form-row { grid-template-columns: 1fr; gap: 12px; }
+  .booking-form label { font-size: 12px; }
+
+  /* FOOTER */
+  footer { padding: 20px; margin: 0 12px 40px; border-radius: 8px; }
+
+  /* FIXED CTA */
   .fixed-cta {
     display: block;
     position: fixed;
     bottom: 0; left: 0; right: 0;
     padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
-    background: rgba(255,255,255,0.9);
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.94);
     border-top: 1px solid var(--glass-border);
     z-index: 100;
   }
   .fixed-cta .btn { width: 100%; }
-  .header { padding: 8px 0; top: 8px; width: calc(100% - 24px); }
-  .header-inner { padding: 0 8px; }
-  .header-right { display: none; }
-  .logo { font-size: 16px; letter-spacing: 0.5px; }
-  .services-grid { grid-template-columns: 1fr; gap: 16px; }
-  .gallery-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
-  .team-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
-  .form-row { grid-template-columns: 1fr; gap: 12px; }
-  .hero-content { padding: 24px; }
-  .hero h1 { font-size: 32px; }
-  .hero p { font-size: 15px; }
-  .hero-cta { flex-direction: column; }
-  .hero-cta .btn, .hero-cta .btn-outline { width: 100%; }
-  .section { padding: 40px 0; }
-  .section-title { font-size: 28px; margin-bottom: 20px; }
-  .glass-title { padding: 8px 16px; }
-  .about-dark { padding: 20px; gap: 20px; }
-  .about-dark img { min-height: 200px; }
-  .about-text h2 { font-size: 24px; }
-  .service-card { padding: 24px; }
-  .booking-section { padding: 20px; margin: 32px 12px; }
-  .booking-form .section-title { font-size: 24px; }
-  .team-card { padding: 10px; }
-  .team-card h3 { font-size: 14px; }
-  .team-card p { font-size: 12px; }
-  footer { padding: 20px; margin: 0 12px 40px; }
-  .container { padding: 0 16px; }
+}
+
+/* ---------- VERY SMALL ---------- */
+@media (max-width: 360px) {
+  .hero h1 { font-size: 26px; }
+  .section-title { font-size: 22px; }
+  .team-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: 1fr; }
+  .logo { font-size: 14px; }
 }
